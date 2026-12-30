@@ -2,10 +2,11 @@ package com.venommod.command;
 
 import com.venommod.power.VenomPower;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.command.argument.EntityArgumentType;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
-import net.minecraft.server.command.argument.EntityArgumentType;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -16,23 +17,25 @@ public final class VenomCommand {
 	}
 
 	public static void register() {
-		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
-				CommandManager.literal("venom")
-						.executes(ctx -> usage(ctx.getSource()))
-						.then(CommandManager.literal("toggle").executes(ctx -> toggle(ctx.getSource())))
-						.then(CommandManager.literal("transform")
-								.executes(ctx -> transformSelf(ctx.getSource()))
-								.then(CommandManager.argument("target", EntityArgumentType.player())
-										.executes(ctx -> transformOther(ctx.getSource(), EntityArgumentType.getPlayer(ctx, "target")))))
-						.then(CommandManager.literal("revert")
-								.executes(ctx -> revertSelf(ctx.getSource()))
-								.then(CommandManager.argument("target", EntityArgumentType.player())
-										.executes(ctx -> revertOther(ctx.getSource(), EntityArgumentType.getPlayer(ctx, "target")))))
-						.then(CommandManager.literal("swipe").executes(ctx -> swipe(ctx.getSource())))
-						.then(CommandManager.literal("status")
-								.executes(ctx -> statusSelf(ctx.getSource()))
-								.then(CommandManager.argument("target", EntityArgumentType.player())
-										.executes(ctx -> statusOther(ctx.getSource(), EntityArgumentType.getPlayer(ctx, "target"))))))));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+			LiteralArgumentBuilder<ServerCommandSource> venom = CommandManager.literal("venom");
+			venom.then(CommandManager.literal("toggle").executes(ctx -> toggle(ctx.getSource())));
+			venom.then(CommandManager.literal("transform")
+					.executes(ctx -> transformSelf(ctx.getSource()))
+					.then(CommandManager.argument("target", EntityArgumentType.player())
+							.executes(ctx -> transformOther(ctx.getSource(), EntityArgumentType.getPlayer(ctx, "target")))));
+			venom.then(CommandManager.literal("revert")
+					.executes(ctx -> revertSelf(ctx.getSource()))
+					.then(CommandManager.argument("target", EntityArgumentType.player())
+							.executes(ctx -> revertOther(ctx.getSource(), EntityArgumentType.getPlayer(ctx, "target")))));
+			venom.then(CommandManager.literal("swipe").executes(ctx -> swipe(ctx.getSource())));
+			venom.then(CommandManager.literal("status")
+					.executes(ctx -> statusSelf(ctx.getSource()))
+					.then(CommandManager.argument("target", EntityArgumentType.player())
+							.executes(ctx -> statusOther(ctx.getSource(), EntityArgumentType.getPlayer(ctx, "target")))));
+			venom.executes(ctx -> usage(ctx.getSource()));
+			dispatcher.register(venom);
+		});
 	}
 
 	private static int usage(ServerCommandSource source) {
