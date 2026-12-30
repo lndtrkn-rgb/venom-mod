@@ -20,7 +20,7 @@ English summary: a Fabric mod for Minecraft 1.20.1 that lets you bond with a sym
 
 1. Установите [Fabric Loader](https://fabricmc.net/use/installer/) для Minecraft 1.20.1.
 2. Скачайте [Fabric API](https://modrinth.com/mod/fabric-api) для 1.20.1.
-3. Соберите мод (см. ниже) или возьмите готовый `.jar` из раздела **Releases**.
+3. Соберите мод из исходников (инструкция ниже) — готовый файл появится в `build/libs/venommod-1.0.0.jar`.
 4. Положите `.jar` мода и Fabric API в папку `mods`.
 
 ## Управление
