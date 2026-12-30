@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "venommod",
+  "version": "${version}",
+  "name": "Venom",
+  "description": "Bond with the symbiote and turn into Venom: black skin, tendril swipe, venomous strikes, super strength and speed.",
+  "authors": [
+    "lndtrkn-rgb"
+  ],
+  "contact": {
+    "homepage": "https://github.com/lndtrkn-rgb/venom-mod",
+    "sources": "https://github.com/lndtrkn-rgb/venom-mod",
+    "issues": "https://github.com/lndtrkn-rgb/venom-mod/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.venommod.VenomMod"
+    ],
+    "client": [
+      "com.venommod.client.ClientMod"
+    ]
+  },
+  "mixins": [
+    "venommod.mixins.json",
+    "venommod.client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
