@@ -17,9 +17,11 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.TypeFilter;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
@@ -105,7 +107,7 @@ public final class VenomPower {
 				iterator.remove();
 				continue;
 			}
-			Entity entity = world.getEntityByUuid(entry.getKey());
+			Entity entity = world.getEntity(entry.getKey());
 			if (entity instanceof LivingEntity living && living.isAlive()) {
 				living.damage(world.getDamageSources().generic(), 1.0F);
 			}
@@ -123,7 +125,8 @@ public final class VenomPower {
 		Vec3d look = player.getRotationVec(1.0F);
 		Vec3d center = player.getPos().add(look.multiply(2.5));
 		Box area = new Box(center.x - 4.0, center.y - 2.5, center.z - 4.0, center.x + 4.0, center.y + 2.5, center.z + 4.0);
-		List<LivingEntity> targets = world.getEntitiesByClass(LivingEntity.class, area, entity -> entity != player && entity.isAlive());
+		List<LivingEntity> targets = world.getEntitiesByType(TypeFilter.instanceOf(LivingEntity.class), area,
+				entity -> entity != player && entity.isAlive());
 		for (LivingEntity target : targets) {
 			target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 80, 1, true, false, false));
 			target.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 60, 0, true, false, false));
@@ -133,7 +136,8 @@ public final class VenomPower {
 			applyVenom(target, 80);
 		}
 		world.spawnParticles(ParticleTypes.SMOKE, center.x, center.y, center.z, 24, 0.4, 0.4, 0.4, 0.02);
-		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_SPIDER_AMBIENT, 1.0F, 0.6F);
+		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_SPIDER_AMBIENT,
+				SoundCategory.HOSTILE, 1.0F, 0.6F);
 		return true;
 	}
 
