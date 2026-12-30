@@ -4,8 +4,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.texture.DynamicTexture;
 import net.minecraft.client.texture.NativeImage;
+import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.util.Identifier;
 
 /**
@@ -28,9 +28,9 @@ public final class VenomSkin {
 		try {
 			NativeImage image = new NativeImage(64, 64, false);
 			paint(image);
-			DynamicTexture dynamic = new DynamicTexture(image);
+			NativeImageBackedTexture dynamic = new NativeImageBackedTexture(image);
 			texture = MinecraftClient.getInstance().getTextureManager()
-					.registerDynamicTexture(new Identifier("venommod", "venom_skin"), dynamic);
+					.registerDynamicTexture("venommod:venom_skin", dynamic);
 		} catch (Exception e) {
 			LOGGER.error("Could not build the Venom skin", e);
 		}
