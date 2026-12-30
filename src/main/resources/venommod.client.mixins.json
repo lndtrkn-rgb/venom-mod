@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.venommod.mixin.client",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MixinPlayerRenderer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
